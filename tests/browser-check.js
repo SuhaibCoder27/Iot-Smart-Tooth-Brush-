@@ -2,6 +2,7 @@
  * Opens the test page in headless Edge/Chrome with a FAKE Bluetooth device
  * and checks the screen at iPhone and desktop widths, including stale data.
  * Run:  node tests/browser-check.js   (no installs needed, Node 22+)
+ * Set PAGE_URL to check the deployed page instead of the local file.
  * This is NOT a real iPhone or ESP32 test.
  */
 const { spawn } = require('node:child_process');
@@ -80,8 +81,8 @@ async function main() {
       await send('Emulation.setDeviceMetricsOverride', {
         width, height: 844, deviceScaleFactor: 1, mobile: width < 500
       });
-      await send('Page.navigate', { url: pathToFileURL(path.join(__dirname, '..', 'bluetooth-test.html')).href });
-      await sleep(700);
+      await send('Page.navigate', { url: process.env.PAGE_URL || pathToFileURL(path.join(__dirname, '..', 'bluetooth-test.html')).href });
+      await sleep(process.env.PAGE_URL ? 2500 : 700);
 
       assert.equal(await text('v-fsr'), '—', 'placeholder before data');
       await run(`document.getElementById('connect').click()`);

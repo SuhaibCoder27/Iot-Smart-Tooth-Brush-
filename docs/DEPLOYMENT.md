@@ -1,31 +1,22 @@
 # Put the test page online (HTTPS) from Windows
 
-Bluefy needs an `https://` address. GitHub Pages gives one for free. No software to install.
+**Already done.** The page is live at:
 
-**Before you start:** on a free GitHub account, Pages needs a **public** repository.
-Anyone can then see these web files. They contain no passwords or personal data.
-Upload only the files listed below.
+https://suhaibcoder27.github.io/Iot-Smart-Tooth-Brush-/bluetooth-test.html
 
-## Steps
-
-1. Sign in at https://github.com (or create a free account).
-2. Click **+** (top right), then **New repository**.
-3. Name: `smart-toothbrush-dashboard`. Choose **Public**. Tick **Add a README file**. Click **Create repository**.
-4. Click **Add file**, then **Upload files**.
-5. From your dashboard folder, drag these into the browser:
-   - `bluetooth-test.html`
-   - `style.css`
-   - the whole `js` folder
-6. Click **Commit changes**.
-7. Open **Settings**, then **Pages**.
-8. Under *Build and deployment*: Source = **Deploy from a branch**, Branch = **main**, folder = **/(root)**. Click **Save**.
-9. Wait 1 to 5 minutes. Your page is at:
-
-   `https://YOUR-USERNAME.github.io/smart-toothbrush-dashboard/bluetooth-test.html`
+Repository: https://github.com/SuhaibCoder27/Iot-Smart-Tooth-Brush-
+(public, GitHub Pages from the `main` branch, root folder).
 
 ## Updating later
 
-Upload the changed files again (step 4). Wait a few minutes, then reload the page in Bluefy.
+In the dashboard folder:
+
+    git add -A
+    git commit -m "Describe the change"
+    git push
+
+If the push is refused, check that the GitHub account SuhaibCoder27 is signed in.
+Wait a few minutes, then reload the page in Bluefy.
 
 ## Internet use
 
