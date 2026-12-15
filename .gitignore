@@ -1,0 +1,17 @@
+# System and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.log
+
+# Secrets (never upload)
+.env
+.env.*
+*.pem
+*.key
+
+# Local tools and screenshots
+node_modules/
+.claude/
+*.png

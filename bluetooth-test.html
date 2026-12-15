@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Toothbrush - Bluetooth Test</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Smart Toothbrush</h1>
+      <p>Stage A: Bluetooth connection test</p>
+    </header>
+
+    <section class="card">
+      <dl>
+        <dt>Bluetooth</dt><dd id="available" class="value">Checking…</dd>
+        <dt>Connection</dt><dd id="status" class="value">○ Disconnected</dd>
+        <dt>Device</dt><dd id="device" class="value">—</dd>
+      </dl>
+      <div class="buttons">
+        <button id="connect" type="button">Connect Bluetooth</button>
+        <button id="disconnect" type="button" class="secondary" disabled>Disconnect</button>
+      </div>
+    </section>
+
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <section class="card" id="readings">
+      <div class="title-row">
+        <h2>Sensor values</h2>
+        <span id="freshness" class="badge">No data yet</span>
+      </div>
+      <dl>
+        <dt>FSR reading (raw)</dt><dd id="v-fsr" class="value">—</dd>
+        <dt>Pressure (experimental)</dt><dd id="v-pressure" class="value">—</dd>
+        <dt>Movement events</dt><dd id="v-events" class="value">—</dd>
+        <dt>Active brushing time</dt><dd id="v-seconds" class="value">—</dd>
+        <dt>Brushing status</dt><dd id="v-active" class="value">—</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Raw packet</h2>
+      <pre id="raw">—</pre>
+      <dl>
+        <dt>Notifications received</dt><dd id="count" class="value">0</dd>
+        <dt>Valid packets</dt><dd id="valid" class="value">0</dd>
+        <dt>Rejected packets</dt><dd id="invalid" class="value">0</dd>
+        <dt>Last valid data</dt><dd id="time" class="value">—</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <div class="title-row">
+        <h2>Debug log</h2>
+        <button id="copy" type="button" class="secondary small">Copy</button>
+      </div>
+      <pre id="log" class="log"></pre>
+    </section>
+
+    <footer>Dry tabletop prototype. Not waterproof, not medically validated, not for use in the mouth.</footer>
+  </main>
+
+  <script src="js/parser.js"></script>
+  <script src="js/bluetooth.js"></script>
+  <script src="js/bluetooth-test.js"></script>
+</body>
+</html>
