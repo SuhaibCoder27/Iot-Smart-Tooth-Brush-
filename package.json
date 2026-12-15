@@ -1,0 +1,9 @@
+{
+  "name": "smartbrush-iot-dashboard",
+  "version": "0.2.0",
+  "private": true,
+  "description": "SmartBrush IoT dashboard for the ESP32 smart toothbrush prototype. No dependencies.",
+  "scripts": {
+    "test": "node --test tests/*.test.js && node tests/browser-check.js && node tests/dashboard-check.js"
+  }
+}

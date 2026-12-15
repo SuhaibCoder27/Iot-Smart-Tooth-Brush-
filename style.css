@@ -89,3 +89,4 @@ pre {
   font-size: 0.95rem;
 }
 pre.log { height: 220px; overflow-y: auto; font-size: 0.75rem; margin: 0; }
+footer a { color: inherit; font-weight: 600; }

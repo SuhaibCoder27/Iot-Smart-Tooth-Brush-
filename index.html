@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e9488">
+  <title>SmartBrush IoT Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script>
+    // Apply the saved theme before the page is drawn (avoids a flash).
+    (function () {
+      try {
+        var saved = JSON.parse(localStorage.getItem('smartbrush.settings.v1') || '{}');
+        if (saved.theme === 'light' || saved.theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved.theme);
+        }
+      } catch (error) { /* use system theme */ }
+    })();
+  </script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+      <symbol id="i-analytics" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol>
+      <symbol id="i-history" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol>
+      <symbol id="i-bluetooth" viewBox="0 0 24 24"><polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+      <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="11" fill="url(#logo-grad)"/>
+          <defs><linearGradient id="logo-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+          <g transform="rotate(-40 20 20)" fill="#fff">
+            <rect x="6" y="17.5" width="17" height="5" rx="2.5"/>
+            <rect x="24" y="14" width="10" height="12" rx="3"/>
+          </g>
+        </svg>
+        <div class="brand-text"><strong>SmartBrush</strong><span>IoT</span></div>
+      </div>
+      <div class="top-actions">
+        <span id="conn-pill" class="pill" data-state="disconnected"><svg class="i"><use href="#i-bluetooth"/></svg><span id="conn-pill-text">Disconnected</span></span>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch between light and dark theme"><svg class="i"><use id="theme-icon" href="#i-moon"/></svg></button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Main sections">
+      <button class="tab" type="button" data-view="dashboard" aria-current="page"><svg class="i"><use href="#i-dashboard"/></svg><span>Dashboard</span></button>
+      <button class="tab" type="button" data-view="analytics"><svg class="i"><use href="#i-analytics"/></svg><span>Analytics</span></button>
+      <button class="tab" type="button" data-view="history"><svg class="i"><use href="#i-history"/></svg><span>History</span></button>
+      <button class="tab" type="button" data-view="settings"><svg class="i"><use href="#i-settings"/></svg><span>Settings</span></button>
+    </nav>
+
+    <main>
+      <div id="banners">
+        <p id="banner-error" class="banner bad" role="alert" hidden></p>
+        <p id="banner-stale" class="banner warn" role="status" hidden></p>
+        <p id="banner-notice" class="banner info" role="status" hidden></p>
+      </div>
+
+      <!-- ================= DASHBOARD ================= -->
+      <section id="view-dashboard" class="view" aria-label="Dashboard">
+        <div class="layout">
+          <div class="col">
+            <div class="card">
+              <h2>Bluetooth</h2>
+              <dl class="rows">
+                <dt>Status</dt><dd id="c-status">Disconnected</dd>
+                <dt>Device</dt><dd id="c-device">—</dd>
+                <dt>Data</dt><dd id="c-live" class="badge" data-state="none">No data yet</dd>
+                <dt>Last received</dt><dd id="c-last">—</dd>
+              </dl>
+              <div class="actions">
+                <button id="btn-connect" class="btn primary" type="button"><svg class="i"><use href="#i-bluetooth"/></svg>Connect</button>
+                <button id="btn-disconnect" class="btn" type="button" disabled>Disconnect</button>
+              </div>
+            </div>
+
+            <div class="card timer-card">
+              <h2>Brushing timer</h2>
+              <div class="ring-wrap">
+                <svg class="ring" viewBox="0 0 200 200" role="img" aria-label="Brushing progress ring">
+                  <circle class="ring-track" cx="100" cy="100" r="88"/>
+                  <circle id="ring-bar" class="ring-bar" cx="100" cy="100" r="88" transform="rotate(-90 100 100)"/>
+                </svg>
+                <div class="ring-center">
+                  <strong id="timer-text">--:--</strong>
+                  <span id="timer-goal">Goal 02:00</span>
+                  <span id="timer-pct" class="ring-pct">—</span>
+                </div>
+              </div>
+              <p id="brush-chip" class="chip" data-state="none"><svg class="i"><use id="brush-chip-icon" href="#i-minus"/></svg><span id="brush-chip-text">—</span></p>
+              <div class="actions three">
+                <button id="btn-start" class="btn primary" type="button" disabled><svg class="i"><use href="#i-play"/></svg>Start</button>
+                <button id="btn-end" class="btn" type="button" disabled><svg class="i"><use href="#i-stop"/></svg>End</button>
+                <button id="btn-reset" class="btn" type="button" disabled><svg class="i"><use href="#i-reset"/></svg>Reset</button>
+              </div>
+              <p id="session-note" class="note">Connect to the toothbrush, then press Start.</p>
+              <div id="ended-panel" class="ended" hidden>
+                <p><strong>Session ended.</strong> <span id="ended-text"></span></p>
+                <div class="actions">
+                  <button id="btn-save" class="btn primary" type="button">Save session</button>
+                  <button id="btn-discard" class="btn" type="button">Discard</button>
+                </div>
+              </div>
+              <p class="note small">These buttons control this dashboard only. They cannot reset or control the ESP32.</p>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="tiles">
+              <div class="tile" id="tile-fsr">
+                <span class="tile-label">FSR reading</span>
+                <strong class="tile-value" id="t-fsr">—</strong>
+                <span class="tile-sub">Raw ADC 0–4095 (not newtons)</span>
+              </div>
+              <div class="tile" id="tile-pressure" data-state="none">
+                <span class="tile-label">Pressure</span>
+                <strong class="tile-value text"><svg class="i"><use id="t-pressure-icon" href="#i-minus"/></svg><span id="t-pressure-text">—</span></strong>
+                <span class="tile-sub">Experimental threshold: 2200</span>
+              </div>
+              <div class="tile" id="tile-events">
+                <span class="tile-label">Movement events</span>
+                <strong class="tile-value" id="t-events">—</strong>
+                <span class="tile-sub" id="t-events-sub">This session. Not true brush strokes.</span>
+              </div>
+              <div class="tile" id="tile-active" data-state="none">
+                <span class="tile-label">Brushing status</span>
+                <strong class="tile-value text"><svg class="i"><use id="t-active-icon" href="#i-minus"/></svg><span id="t-active-text">—</span></strong>
+                <span class="tile-sub">From the ESP32 motion sensor</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2>Live pressure</h2>
+              <canvas id="live-chart" class="chart" role="img" aria-label="Live pressure graph, last 60 seconds"></canvas>
+              <p class="note small">Raw FSR reading, last 60 seconds. Dashed red line = experimental threshold 2200, set inside the ESP32 firmware.</p>
+            </div>
+
+            <div class="card">
+              <h2>Session summary</h2>
+              <div class="mini-grid">
+                <div><span class="mini-label">Max FSR</span><strong data-bind="max">—</strong></div>
+                <div><span class="mini-label">Average FSR <em>estimate</em></span><strong data-bind="avg">—</strong></div>
+                <div><span class="mini-label">High-pressure episodes</span><strong data-bind="episodes">—</strong></div>
+                <div><span class="mini-label">High-pressure time <em>estimate</em></span><strong data-bind="high">—</strong></div>
+              </div>
+              <p id="summary-hint" class="note small">Start a session to see these values.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= ANALYTICS ================= -->
+      <section id="view-analytics" class="view" aria-label="Analytics" hidden>
+        <p id="a-empty" class="card empty">No session yet. Go to Dashboard, connect, and press Start.</p>
+        <div id="a-body" hidden>
+          <div class="card">
+            <div class="title-row"><h2>Session</h2><span id="a-status" class="badge" data-state="none">—</span></div>
+            <p id="a-reasons" class="note" hidden></p>
+            <div class="bar" role="progressbar" aria-label="Session progress" aria-valuemin="0" aria-valuemax="100" id="a-bar-wrap"><span id="a-bar"></span></div>
+            <p id="a-progress-text" class="note">—</p>
+          </div>
+          <div class="metrics">
+            <div class="metric"><span class="mini-label">Active brushing time <em class="tag exact">exact, 1 s steps</em></span><strong id="a-active">—</strong></div>
+            <div class="metric"><span class="mini-label">Movement events <em class="tag exact">exact count</em></span><strong id="a-events">—</strong></div>
+            <div class="metric"><span class="mini-label">Max FSR <em class="tag exact">observed</em></span><strong id="a-max">—</strong></div>
+            <div class="metric"><span class="mini-label">Average FSR <em class="tag est">estimate</em></span><strong id="a-avg">—</strong></div>
+            <div class="metric"><span class="mini-label">High-pressure episodes <em class="tag exact">observed</em></span><strong id="a-episodes">—</strong></div>
+            <div class="metric"><span class="mini-label">High-pressure time <em class="tag est">estimate</em></span><strong id="a-high">—</strong></div>
+            <div class="metric"><span class="mini-label">Started</span><strong id="a-start">—</strong></div>
+            <div class="metric"><span class="mini-label">Ended / elapsed</span><strong id="a-end">—</strong></div>
+          </div>
+          <div class="card">
+            <h2>Pressure trend</h2>
+            <canvas id="trend-chart" class="chart" role="img" aria-label="Highest FSR reading in each 5 second period of the session"></canvas>
+            <p class="note small">Highest FSR reading in each 5 second period. Blank = no data received.</p>
+          </div>
+          <div class="card">
+            <h2>Data quality</h2>
+            <dl class="rows">
+              <dt>Samples received</dt><dd id="a-samples">—</dd>
+              <dt>Observed time</dt><dd id="a-observed">—</dd>
+              <dt>Bluetooth disconnections</dt><dd id="a-disc">—</dd>
+              <dt>Missing-data gaps</dt><dd id="a-gaps">—</dd>
+              <dt>ESP32 counter resets</dt><dd id="a-resets">—</dd>
+            </dl>
+          </div>
+        </div>
+        <div class="card fine">
+          <h2>How to read these numbers</h2>
+          <ul>
+            <li><b>Exact</b> values come straight from the ESP32 counters, measured from where this session began.</li>
+            <li><b>Estimate</b> values are worked out from the packets that arrived. Time with no data (disconnected or missing packets) is never counted.</li>
+            <li>FSR is a raw sensor value, not calibrated force. The 2200 threshold is experimental, not a safe limit.</li>
+            <li>Movement events are not medically validated brush strokes. The goal time is a progress target, not a clinical result.</li>
+            <li>There is no brushing score or health advice here, on purpose.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= HISTORY ================= -->
+      <section id="view-history" class="view" aria-label="History" hidden>
+        <div class="card">
+          <div class="title-row"><h2>Saved sessions</h2><span id="h-count" class="badge" data-state="none">0</span></div>
+          <div class="actions">
+            <button id="btn-export" class="btn primary" type="button"><svg class="i"><use href="#i-download"/></svg>CSV</button>
+            <button id="btn-copy-csv" class="btn" type="button"><svg class="i"><use href="#i-copy"/></svg>Copy</button>
+            <button id="btn-clear-history" class="btn danger" type="button"><svg class="i"><use href="#i-trash"/></svg>Delete all</button>
+          </div>
+          <p id="h-note" class="note small">Sessions are stored only in this browser on this device.</p>
+        </div>
+        <p id="h-empty" class="card empty">No saved sessions yet.</p>
+        <div id="history-list"></div>
+      </section>
+
+      <!-- ================= SETTINGS ================= -->
+      <section id="view-settings" class="view" aria-label="Settings" hidden>
+        <div class="layout">
+          <div class="col">
+            <div class="card">
+              <h2>Appearance</h2>
+              <div class="segmented" role="group" aria-label="Theme">
+                <button type="button" data-theme-choice="system">System</button>
+                <button type="button" data-theme-choice="light">Light</button>
+                <button type="button" data-theme-choice="dark">Dark</button>
+              </div>
+            </div>
+            <div class="card">
+              <h2>Session goal</h2>
+              <label class="field" for="target-minutes">Target brushing time (minutes)</label>
+              <input id="target-minutes" type="number" inputmode="decimal" min="0.5" max="30" step="0.5" value="2">
+              <p id="target-msg" class="note small">A progress goal for this dashboard, not a clinical assessment. Default: 2 minutes.</p>
+            </div>
+            <div class="card">
+              <h2>Pressure threshold</h2>
+              <p class="big-number">2200</p>
+              <p class="note small">Raw ADC value, fixed inside the ESP32 firmware. It is shown here for information only. This dashboard cannot change it. It is experimental and not a medically validated safe force.</p>
+            </div>
+            <div class="card">
+              <h2>Data management</h2>
+              <p id="d-storage" class="note">—</p>
+              <div class="actions">
+                <button id="btn-export2" class="btn" type="button"><svg class="i"><use href="#i-download"/></svg>Export CSV</button>
+                <button id="btn-clear2" class="btn danger" type="button"><svg class="i"><use href="#i-trash"/></svg>Delete history</button>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card">
+              <h2>Bluetooth diagnostics</h2>
+              <dl class="rows">
+                <dt>Connection</dt><dd id="d-state">Disconnected</dd>
+                <dt>Notifications received</dt><dd id="d-total">0</dd>
+                <dt>Valid packets</dt><dd id="d-valid">0</dd>
+                <dt>Rejected packets</dt><dd id="d-invalid">0</dd>
+                <dt>Longest packet seen</dt><dd id="d-maxlen">—</dd>
+                <dt>Packets of exactly 20 chars</dt><dd id="d-len20">0</dd>
+                <dt>ESP32 total movement events</dt><dd id="d-s">—</dd>
+                <dt>ESP32 total active seconds</dt><dd id="d-t">—</dd>
+                <dt>Last raw packet</dt><dd id="d-raw">—</dd>
+              </dl>
+              <h3>Debug log</h3>
+              <pre id="d-log" class="log"></pre>
+              <div class="actions">
+                <button id="btn-copy-log" class="btn" type="button"><svg class="i"><use href="#i-copy"/></svg>Copy log</button>
+              </div>
+              <p class="note small">Packet-length problems (if any) are only recorded here for later study. Nothing is changed on the ESP32.</p>
+            </div>
+            <div class="card">
+              <h2>About</h2>
+              <p class="note">SmartBrush IoT dashboard. Stage B, phase 10. Reads live data from the ESP32 over Bluetooth Low Energy. It only listens; it never writes to the toothbrush and never drives the motor.</p>
+              <p class="note"><a href="bluetooth-test.html">Open the Bluetooth diagnostic page</a></p>
+              <p class="note small">Dry tabletop prototype. Not waterproof, not medically calibrated, not clinically validated, not for use in the mouth.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/parser.js"></script>
+  <script src="js/bluetooth.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
